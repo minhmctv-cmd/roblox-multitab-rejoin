@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roblox Multi-Tab Auto-Rejoin | Tải nhanh cho Cloud Phone</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a31;
+      --border: #25325a;
+      --text: #e8eefc;
+      --muted: #9aa9d1;
+      --accent: #3b82f6;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #18254d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, rgba(59,130,246,0.18), rgba(16,185,129,0.12));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    h2 { margin: 0 0 10px; font-size: 1.12rem; color: #fff; }
+    p { margin: 6px 0; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .code-box {
+      background: #070b16;
+      border: 1px solid #1f2b4d;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      color: #c7d7ff;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 10px 0;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    button, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
+      background: var(--accent);
+    }
+    .btn-green { background: var(--accent-2); }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .status-toast {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--accent-2);
+      min-height: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .dl-item {
+      background: #0c1326;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dl-item strong { color: #fff; font-size: 0.95rem; }
+    .dl-item span { color: var(--muted); font-size: 0.82rem; }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #070b16;
+      color: #fff;
+      font-size: 0.92rem;
+      margin-top: 6px;
+    }
+    .note {
+      border-left: 3px solid var(--warn);
+      background: rgba(245, 158, 11, 0.08);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.87rem;
+      color: #fde68a;
+      margin-top: 10px;
+    }
+    ol, ul { margin: 8px 0 0 18px; padding: 0; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    code { color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Roblox Multi-Tab Auto-Rejoin</h1>
+      <p>Bộ công cụ Python tự động vô lại game Roblox khi bị văng/thoát app cho <strong>nhiều tab cùng lúc</strong> trên Cloud Phone (UgPhone, Redfinger, LDCloud...) + hỗ trợ bật chế độ cửa sổ nổi Freeform giống máy tính.</p>
+      <div class="btn-row">
+        <a class="btn btn-green" href="https://github.com/minhmctv-cmd/roblox-multitab-rejoin/archive/refs/heads/main.zip" download>Tải toàn bộ (.ZIP)</a>
+        <a class="btn btn-outline" href="https://github.com/minhmctv-cmd/roblox-multitab-rejoin" target="_blank" rel="noopener">Xem GitHub Repo</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Cài đặt siêu nhanh 1 dòng trên Termux (Khuyên dùng)</h2>
+      <p>Mở Termux trên Cloud Phone (đã bật Root <code>su</code> hoặc Shizuku) rồi dán lệnh sau:</p>
+      <div class="code-box" id="installCmd">pkg update -y && pkg install -y python curl && curl -sL https://raw.githubusercontent.com/minhmctv-cmd/roblox-multitab-rejoin/main/install.sh | bash</div>
+      <div class="btn-row">
+        <button type="button" onclick="copyText('installCmd', 'toast1')">Copy lệnh cài đặt</button>
+      </div>
+      <div class="status-toast" id="toast1"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Tải từng file trực tiếp (nếu tải qua trình duyệt Cloud Phone)</h2>
+      <div class="grid">
+        <div class="dl-item">
+          <div>
+            <strong>roblox_rejoin.py</strong><br />
+            <span>File Python chính: chọn game, auto-rejoin nhiều tab, chạy ngầm</span>
+          </div>
+          <a class="btn" href="https://raw.githubusercontent.com/minhmctv-cmd/roblox-multitab-rejoin/main/roblox_rejoin.py" download="roblox_rejoin.py">Tải roblox_rejoin.py</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <strong>setup_multitab.sh</strong><br />
+            <span>Script bật Freeform Multi-Window Android giống PC</span>
+          </div>
+          <a class="btn" href="https://raw.githubusercontent.com/minhmctv-cmd/roblox-multitab-rejoin/main/setup_multitab.sh" download="setup_multitab.sh">Tải setup_multitab.sh</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <strong>games_preset.json</strong><br />
+            <span>Danh sách Place ID các game Roblox phổ biến</span>
+          </div>
+          <a class="btn" href="https://raw.githubusercontent.com/minhmctv-cmd/roblox-multitab-rejoin/main/games_preset.json" download="games_preset.json">Tải games_preset.json</a>
+        </div>
+        <div class="dl-item">
+          <div>
+            <strong>install.sh</strong><br />
+            <span>Script tự tải toàn bộ và tạo lệnh tắt <code>roblox-rejoin</code></span>
+          </div>
+          <a class="btn" href="https://raw.githubusercontent.com/minhmctv-cmd/roblox-multitab-rejoin/main/install.sh" download="install.sh">Tải install.sh</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Trình tách Place ID & Mã Server VIP nhanh</h2>
+      <p>Dán link game hoặc link VIP Roblox vào đây để kiểm tra Place ID trước khi nhập vào tool:</p>
+      <input type="text" id="robloxLinkInput" placeholder="Ví dụ: https://www.roblox.com/games/2753915549/Blox-Fruits?privateServerLinkCode=123456" oninput="parseRobloxUrl()" />
+      <div class="code-box" id="parsedOut">Nhập link Roblox ở trên để xem Place ID & Deep Link...</div>
+    </section>
+
+    <section class="card">
+      <h2>4. Các bước chạy nhanh trên Cloud Phone</h2>
+      <ol>
+        <li>Bật quyền <strong>Root</strong> trong cài đặt Cloud Phone (hoặc bật <strong>Shizuku</strong> nếu dùng máy không Root).</li>
+        <li>Cài đặt công cụ bằng lệnh Termux ở mục 1.</li>
+        <li>Chạy <code>bash ~/roblox-multitab-rejoin/setup_multitab.sh enable</code> để bật chế độ đa cửa sổ Freeform giống PC (nếu máy chưa có sẵn thì Reboot Cloud Phone 1 lần sau lệnh này).</li>
+        <li>Chạy <code>python3 ~/roblox-multitab-rejoin/roblox_rejoin.py setup</code> để chọn các tab Roblox clone và chọn game.</li>
+        <li>Chạy <code>python3 ~/roblox-multitab-rejoin/roblox_rejoin.py daemon</code> để treo tự động 24/24.</li>
+      </ol>
+      <div class="note">
+        <strong>Lưu ý:</strong> Bộ công cụ sử dụng tính năng đa cửa sổ có sẵn của Android và hoạt động với các bản Roblox có package name khác nhau đã cài trên máy. Không có tính năng giả mạo/đồng bộ HWID hay tự clone APK.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function copyText(elId, toastId) {
+      const text = document.getElementById(elId).innerText;
+      const toast = document.getElementById(toastId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          toast.textContent = "Đã copy lệnh vào clipboard!";
+        }).catch(() => fallbackCopy(text, toast));
+      } else {
+        fallbackCopy(text, toast);
+      }
+    }
+
+    function fallbackCopy(text, toast) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        toast.textContent = "Đã copy lệnh vào clipboard!";
+      } catch (e) {
+        toast.textContent = "Không tự copy được, vui lòng giữ tay để copy thủ công.";
+      }
+      document.body.removeChild(ta);
+    }
+
+    function parseRobloxUrl() {
+      const raw = document.getElementById("robloxLinkInput").value.trim();
+      const out = document.getElementById("parsedOut");
+      if (!raw) {
+        out.textContent = "Nhập link Roblox ở trên để xem Place ID & Deep Link...";
+        return;
+      }
+      if (/^\d{4,20}$/.test(raw)) {
+        out.textContent = "Place ID: " + raw + "\nDeep Link: roblox://experiences/start?placeId=" + raw;
+        return;
+      }
+      try {
+        const u = new URL(raw);
+        if (!u.hostname.endsWith("roblox.com")) {
+          out.textContent = "Link không phải tên miền roblox.com.";
+          return;
+        }
+        if (u.pathname.startsWith("/share")) {
+          out.textContent = "Share Link hợp lệ — dán trực tiếp link này vào mục chọn game trong roblox_rejoin.py:\n" + raw;
+          return;
+        }
+        const m = u.pathname.match(/\/(?:[a-z]{2}\/)?games\/(\d+)/);
+        if (!m) {
+          out.textContent = "Không tìm thấy Place ID trong đường dẫn.";
+          return;
+        }
+        const pid = m[1];
+        const vip = u.searchParams.get("privateServerLinkCode") || u.searchParams.get("linkCode") || "";
+        let deep = "roblox://experiences/start?placeId=" + pid;
+        if (vip) deep += "&linkCode=" + encodeURIComponent(vip);
+        out.textContent = "Place ID: " + pid + "\nVIP Code: " + (vip || "(Không có - Server thường)") + "\nDeep Link: " + deep;
+      } catch (err) {
+        out.textContent = "Định dạng link chưa hợp lệ.";
+      }
+    }
+  </script>
+</body>
+</html>

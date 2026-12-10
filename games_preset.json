@@ -1,0 +1,18 @@
+[
+  {"name": "Blox Fruits", "place_id": "2753915549", "category": "Anime / Farm"},
+  {"name": "King Legacy", "place_id": "4520749081", "category": "Anime / Farm"},
+  {"name": "Fisch", "place_id": "16732694052", "category": "Fishing / AFK"},
+  {"name": "Grow a Garden", "place_id": "126884695634066", "category": "Simulator / AFK"},
+  {"name": "Pet Simulator 99", "place_id": "8737899170", "category": "Simulator / AFK"},
+  {"name": "Anime Defenders", "place_id": "17017769292", "category": "Tower Defense"},
+  {"name": "Anime Vanguards", "place_id": "16146692051", "category": "Tower Defense"},
+  {"name": "Sol's RNG", "place_id": "15532962292", "category": "RNG / AFK"},
+  {"name": "Bee Swarm Simulator", "place_id": "1537690962", "category": "Simulator / AFK"},
+  {"name": "The Strongest Battlegrounds", "place_id": "10449761463", "category": "Battlegrounds"},
+  {"name": "Jujutsu Shenanigans", "place_id": "9551646936", "category": "Battlegrounds"},
+  {"name": "Blade Ball", "place_id": "13772394625", "category": "Action"},
+  {"name": "Doors", "place_id": "6516141723", "category": "Horror"},
+  {"name": "Murder Mystery 2", "place_id": "142823291", "category": "Action"},
+  {"name": "Adopt Me!", "place_id": "920587237", "category": "Roleplay"},
+  {"name": "Brookhaven RP", "place_id": "4924922222", "category": "Roleplay"}
+]
